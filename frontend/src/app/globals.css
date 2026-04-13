@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-text-primary antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 90%, rgba(0,255,136,0.04) 0%, transparent 60%),
+      linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+    background-size: auto, auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-muted rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-border; }
+
+  /* Selection */
+  ::selection { background: rgba(0,212,255,0.25); color: #e8f4ff; }
+}
+
+/* ── Glass Components ──────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Core glass panel */
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .glass-dark {
+    background: linear-gradient(135deg, rgba(13,24,41,0.92) 0%, rgba(8,15,26,0.96) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(0,212,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(0,212,255,0.05);
+  }
+
+  .glass-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-hover:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+    border-color: rgba(0,212,255,0.2);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 20px rgba(0,212,255,0.08), inset 0 1px 0 rgba(255,255,255,0.08);
+    transform: translateY(-1px);
+  }
+
+  /* Glow borders */
+  .border-glow-cyan  { border-color: rgba(0,212,255,0.35) !important; box-shadow: 0 0 16px rgba(0,212,255,0.15), inset 0 0 16px rgba(0,212,255,0.03); }
+  .border-glow-emerald { border-color: rgba(0,255,136,0.35) !important; box-shadow: 0 0 16px rgba(0,255,136,0.15), inset 0 0 16px rgba(0,255,136,0.03); }
+  .border-glow-rose  { border-color: rgba(255,51,102,0.35) !important; box-shadow: 0 0 16px rgba(255,51,102,0.15), inset 0 0 16px rgba(255,51,102,0.03); }
+  .border-glow-violet { border-color: rgba(139,92,246,0.35) !important; box-shadow: 0 0 16px rgba(139,92,246,0.15), inset 0 0 16px rgba(139,92,246,0.03); }
+  .border-glow-amber { border-color: rgba(255,170,0,0.35) !important; box-shadow: 0 0 16px rgba(255,170,0,0.15), inset 0 0 16px rgba(255,170,0,0.03); }
+
+  /* Text glow */
+  .text-glow-cyan    { text-shadow: 0 0 12px rgba(0,212,255,0.8), 0 0 24px rgba(0,212,255,0.4); }
+  .text-glow-emerald { text-shadow: 0 0 12px rgba(0,255,136,0.8), 0 0 24px rgba(0,255,136,0.4); }
+  .text-glow-rose    { text-shadow: 0 0 12px rgba(255,51,102,0.8), 0 0 24px rgba(255,51,102,0.4); }
+  .text-glow-violet  { text-shadow: 0 0 12px rgba(139,92,246,0.8), 0 0 24px rgba(139,92,246,0.4); }
+
+  /* Neon dot indicator */
+  .dot-live {
+    @apply w-2 h-2 rounded-full bg-emerald-DEFAULT animate-pulse-glow;
+    box-shadow: 0 0 6px rgba(0,255,136,0.8);
+  }
+
+  /* Terminal cursor */
+  .cursor-blink::after {
+    content: '▋';
+    @apply animate-blink text-cyan-DEFAULT ml-0.5;
+  }
+
+  /* Metric badge */
+  .badge-up   { @apply text-emerald-DEFAULT bg-emerald-subtle border border-emerald-DEFAULT/20 text-xs font-mono px-2 py-0.5 rounded-full; }
+  .badge-down { @apply text-rose-DEFAULT bg-rose-subtle border border-rose-DEFAULT/20 text-xs font-mono px-2 py-0.5 rounded-full; }
+  .badge-flat { @apply text-text-secondary bg-muted/40 border border-border text-xs font-mono px-2 py-0.5 rounded-full; }
+
+  /* Separator line */
+  .glass-divider { @apply border-t border-white/5; }
+
+  /* Input glass */
+  .input-glass {
+    @apply bg-surface/60 border border-border text-text-primary placeholder-text-muted rounded-glass px-4 py-2.5 text-sm;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .input-glass:focus {
+    border-color: rgba(0,212,255,0.4);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.08), 0 0 16px rgba(0,212,255,0.1);
+  }
+
+  /* Button variants */
+  .btn-glass {
+    @apply glass rounded-glass px-4 py-2 text-sm font-medium text-text-primary transition-all duration-200;
+  }
+  .btn-glass:hover {
+    border-color: rgba(0,212,255,0.3);
+    box-shadow: 0 0 16px rgba(0,212,255,0.15);
+  }
+
+  .btn-cyan {
+    background: linear-gradient(135deg, rgba(0,212,255,0.2) 0%, rgba(0,153,204,0.15) 100%);
+    @apply border border-cyan-DEFAULT/30 text-cyan-DEFAULT rounded-glass px-4 py-2 text-sm font-medium transition-all duration-200;
+  }
+  .btn-cyan:hover {
+    background: linear-gradient(135deg, rgba(0,212,255,0.3) 0%, rgba(0,153,204,0.25) 100%);
+    box-shadow: 0 0 20px rgba(0,212,255,0.25);
+  }
+
+  /* Recharts overrides */
+  .recharts-tooltip-wrapper .recharts-default-tooltip {
+    @apply glass-dark rounded-glass border-0 !important;
+    padding: 10px 14px !important;
+  }
+  .recharts-cartesian-grid-horizontal line,
+  .recharts-cartesian-grid-vertical line {
+    stroke: rgba(0,212,255,0.06) !important;
+  }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .text-balance { text-wrap: balance; }
+
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+}
